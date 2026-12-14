@@ -457,10 +457,10 @@ export default function LeaveSettings() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">所有年度</SelectItem>
-                  <SelectItem value="2025">2025年</SelectItem>
-                  <SelectItem value="2026">2026年</SelectItem>
-                  <SelectItem value="2027">2027年</SelectItem>
-                  <SelectItem value="2028">2028年</SelectItem>
+                  {/* 2025 起至今年 +2 */}
+                  {Array.from({ length: new Date().getFullYear() + 2 - 2025 + 1 }, (_, i) => String(2025 + i)).map(y => (
+                    <SelectItem key={y} value={y}>{y}年</SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
 

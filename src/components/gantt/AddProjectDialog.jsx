@@ -126,7 +126,8 @@ const AddProjectDialog = React.memo(function AddProjectDialog({ open, onOpenChan
                 >
                   <SelectTrigger className="mt-1.5"><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    {[currentYear - 1, currentYear, currentYear + 1].map(y => (
+                    {/* 前一年 ~ 後兩年，開發季常提前一年以上建立 */}
+                    {[currentYear - 1, currentYear, currentYear + 1, currentYear + 2].map(y => (
                       <SelectItem key={y} value={String(y)}>{y}</SelectItem>
                     ))}
                   </SelectContent>
